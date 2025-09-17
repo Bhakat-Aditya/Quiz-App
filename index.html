@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Quiz Game</title>
+</head>
+
+<body>
+    <header>Quiz App</header>
+
+    <!-- START PAGE -->
+    <section id="start-page" class="screen active">
+        <div class="start-screen">
+            <div class="head">Quiz Time!</div>
+            <div class="para">Test Your Knowledge with these fun questions</div>
+            <div class="para">Do not refresh while giving the Quiz. Progress will not be saved!</div>
+            <button class="start" id="btn-start">Start Quiz</button>
+            <div class="para" id="wait">Please wait while we fetch the questions...</div>
+        </div>
+    </section>
+
+    <!-- QUIZ PAGE -->
+    <section id="quiz-page" class="screen">
+        <div class="quiz-screen">
+            <div class="question" id="question">Question Here</div>
+            <div class="questionboarddetails">
+                <div class="leftside">Question <span id="question-no">0</span> of <span id="max-question">0</span></div>
+                <div class="rightside">Score: <span id="quiz-score">0</span></div>
+            </div>
+            <div class="questiondetails">
+                <div>Category: <span id="category"></span></div>
+                <div>Difficulty: <span id="difficulty"></span></div>
+            </div>
+            <div class="answer-box"></div>
+            <div class="progress">
+                <div class="progress-bar"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- END PAGE -->
+    <section id="end-page" class="screen">
+        <div class="end-screen">
+            <div class="head">Quiz Result</div>
+            <div class="quizinfo">
+                <div class="scoreboard">You scored <span id="result-score">0</span> out of <span
+                        id="result-maxscore">0</span></div>
+                <div id="remarks" class="remarks"></div>
+            </div>
+            <button id="btn-restart" class="start">Restart Quiz</button>
+        </div>
+    </section>
+
+    <footer id="foot">Made with ❤️ | by Aditya</footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

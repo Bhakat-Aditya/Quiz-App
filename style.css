@@ -1,0 +1,304 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: rgba(225, 191, 162, 0.591);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: sans-serif;
+}
+
+header {
+    text-align: center;
+    font-size: 60px;
+    color: blueviolet;
+    font-weight: bold;
+    text-decoration: underline;
+    margin-bottom: 25vh;
+}
+
+.screen {
+    min-height: 50vh;
+    min-width: 900px;
+}
+
+.screen {
+    display: none;
+}
+
+.screen.active {
+    display: block;
+}
+
+.head {
+    font-size: 42px;
+    text-align: center;
+    color: rgb(255, 98, 0);
+    font-weight: bold;
+}
+
+.start-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+    background-color: white;
+    padding: 45px;
+    border-radius: 30px;
+    box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.3);
+    min-height: 33vh;
+}
+
+.start {
+    width: 150px;
+    height: 60px;
+    color: white;
+    background-color: rgb(255, 98, 0);
+    border-radius: 10px;
+    font-size: 19px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.end-screen {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    background-color: white;
+    padding: 45px;
+    border-radius: 30px;
+    box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.3)
+}
+
+.quizinfo {
+    background-color: rgba(242, 203, 168, 0.432);
+    width: 90%;
+    min-height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 15px;
+    border-radius: 8px;
+}
+
+.remarks {
+    color: rgb(255, 98, 0);
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.scoreboard {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.quiz-screen {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    background-color: white;
+    padding: 45px;
+    border-radius: 30px;
+    box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.3)
+}
+
+.questionboarddetails {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.progress {
+    min-width: 100%;
+    background-color: rgba(225, 191, 162, 0.591);
+    min-height: 10px;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 20px;
+}
+
+.progress-bar {
+    min-height: 10px;
+    border-radius: 4px;
+    background-color: rgb(255, 98, 0);
+    width: 0%;
+    transition: width 0.3s ease;
+}
+
+.answer-box {
+    width: 100%;
+}
+
+.ans-btn {
+    min-width: 100%;
+    min-height: 55px;
+    border-radius: 8px;
+    border: 1px solid rgb(148, 87, 33);
+    background-color: rgba(225, 191, 162, 0.591);
+    padding-left: 15px;
+    display: flex;
+    align-items: center;
+    color: black;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.ans-btn.correct-btn {
+    border-color: green;
+    background-color: rgba(144, 238, 144, 0.292);
+    color: darkgreen;
+}
+
+.ans-btn.incorrect-btn {
+    border-color: red;
+    background-color: rgba(255, 0, 0, 0.267) ;
+    color: darkred;
+}
+.questiondetails{
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+}
+#foot{
+    font-size: 45px;
+}
+
+.question{
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.questionboarddetails, .questiondetails div{
+    font-size: 17px;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media screen and (max-width: 1024px) {
+    .screen {
+        min-width: 700px;
+        padding: 30px;
+    }
+
+    header {
+        font-size: 50px;
+        margin-bottom: 20vh;
+    }
+
+    .head {
+        font-size: 36px;
+    }
+
+    .start {
+        width: 140px;
+        height: 50px;
+        font-size: 17px;
+    }
+
+    .question {
+        font-size: 26px;
+    }
+
+    .questionboarddetails, .questiondetails div {
+        font-size: 16px;
+    }
+
+    .ans-btn {
+        font-size: 16px;
+        min-height: 50px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+
+    .screen {
+        min-width: 100%;
+        padding: 20px;
+    }
+
+    header {
+        font-size: 42px;
+        margin-bottom: 15vh;
+    }
+
+    .head {
+        font-size: 32px;
+    }
+
+    .start {
+        width: 120px;
+        height: 45px;
+        font-size: 16px;
+    }
+
+    .question {
+        font-size: 22px;
+    }
+
+    .questionboarddetails, .questiondetails div {
+        font-size: 14px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+
+    .ans-btn {
+        font-size: 15px;
+        min-height: 45px;
+        padding-left: 10px;
+    }
+
+    #foot {
+        font-size: 30px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    header {
+        font-size: 36px;
+        margin-bottom: 12vh;
+    }
+
+    .head {
+        font-size: 28px;
+    }
+
+    .start {
+        width: 110px;
+        height: 40px;
+        font-size: 15px;
+    }
+
+    .question {
+        font-size: 20px;
+    }
+
+    .questionboarddetails, .questiondetails div {
+        font-size: 13px;
+    }
+
+    .ans-btn {
+        font-size: 14px;
+        min-height: 40px;
+        padding-left: 8px;
+    }
+
+    #foot {
+        font-size: 25px;
+    }
+}
