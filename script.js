@@ -1,4 +1,4 @@
-// ---------------- ELEMENTS ----------------
+
 const start = document.getElementById("btn-start")
 const restart = document.getElementById("btn-restart")
 const question = document.getElementById("question")
@@ -15,25 +15,25 @@ const maxScore = document.getElementById("result-maxscore")
 const waitMsg = document.getElementById("wait")
 const answerBox = document.querySelector(".answer-box")
 
-// ---------------- VARIABLES ----------------
+
 let currentQuestionIndex = 0
 let score = 0
 let quizData = []
 
-// ---------------- EVENT LISTENERS ----------------
+
 start.addEventListener("click", startQuiz)
 restart.addEventListener("click", restartQuiz)
 
-// Disable start button for 3 seconds initially
+
 start.disabled = true
-start.style.opacity = 0.5
+start.style.opacity = 0.3
 setTimeout(() => {
     start.disabled = false
     start.style.opacity = 1
     waitMsg.style.display = 'none'
-}, 1750)
+}, 2250)
 
-// Footer rainbow effect
+
 setInterval(() => {
     let r = Math.floor(Math.random() * 255)
     let g = Math.floor(Math.random() * 255)
@@ -41,12 +41,12 @@ setInterval(() => {
     footerColor.style.color = `rgb(${r},${g},${b})`
 }, 200)
 
-// Fetch initial quiz
+
 fetchQuiz()
 
-// ---------------- FUNCTIONS ----------------
 
-// Fetch quiz questions
+
+
 function fetchQuiz() {
     fetch('https://opentdb.com/api.php?amount=10&type=multiple')
         .then(res => res.json())
@@ -57,14 +57,14 @@ function fetchQuiz() {
         })
 }
 
-// Start Quiz
+
 function startQuiz() {
     startPage.classList.remove("active")
     quizPage.classList.add("active")
     currentQuestionIndex = 0
     score = 0
     document.getElementById("quiz-score").innerText = score
-    remarks.innerText = "" // reset remarks
+    remarks.innerText = "" 
     progressBar.style.width = "0%"
     updateQuestion()
 }
@@ -74,17 +74,17 @@ function decodeHTML(html) {
     return txt.value;
 }
 
-// Show current question
+
 function updateQuestion() {
     const currentQuestion = quizData[currentQuestionIndex]
     if (!currentQuestion) return
 
     question.innerText = decodeHTML(currentQuestion.question);
     questionNo.innerText = currentQuestionIndex + 1
-    document.getElementById("category").innerText = currentQuestion.category
-    document.getElementById("difficulty").innerText = currentQuestion.difficulty
+    document.getElementById("category").innerText = decodeHTML(currentQuestion.category)
+    document.getElementById("difficulty").innerText = decodeHTML(currentQuestion.difficulty)
 
-    // Shuffle options
+    
     let options = [...currentQuestion.incorrect_answers, currentQuestion.correct_answer]
     let shuffledOptions = options.sort(() => Math.random() - 0.5)
     answerBox.innerHTML = ""
@@ -100,11 +100,11 @@ function updateQuestion() {
     updateProgress()
 }
 
-// Check selected answer
+
 function checkAnswer(selectedOption, button) {
     const currentQuestion = quizData[currentQuestionIndex]
 
-    // Disable all buttons
+    
     const allButtons = document.querySelectorAll(".ans-btn")
     allButtons.forEach(btn => btn.style.pointerEvents = "none")
 
@@ -115,13 +115,13 @@ function checkAnswer(selectedOption, button) {
     } else {
         button.classList.add("incorrect-btn")
         allButtons.forEach(btn => {
-            if (btn.innerText === currentQuestion.correct_answer) {
+            if (btn.innerText === decodeHTML(currentQuestion.correct_answer)) {
                 btn.classList.add("correct-btn")
             }
         })
     }
 
-    // Move to next question after 1.5 sec
+    
     setTimeout(() => {
         currentQuestionIndex++
         if (currentQuestionIndex < quizData.length) {
@@ -132,13 +132,13 @@ function checkAnswer(selectedOption, button) {
     }, 1000)
 }
 
-// Update progress bar
+
 function updateProgress() {
     let progressPercent = ((currentQuestionIndex + 1) / quizData.length) * 100
     progressBar.style.width = progressPercent + "%"
 }
 
-// Show end page with custom remarks
+
 function showEndPage() {
     quizPage.classList.remove("active")
     restartPage.classList.add("active")
@@ -156,7 +156,7 @@ function showEndPage() {
     }
 }
 
-// Restart quiz
+
 function restartQuiz() {
     currentQuestionIndex = 0
     score = 0
